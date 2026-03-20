@@ -3,6 +3,11 @@
 .env.*
 !.env.example
 
+# Python
+.venv/
+__pycache__/
+*.pyc
+
 # OS / editor
 .DS_Store
 *.swp
