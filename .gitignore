@@ -1,0 +1,13 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Optional: local doc export
+docs/.locusgraph-llms-full.cache

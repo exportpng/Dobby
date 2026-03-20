@@ -1,0 +1,18 @@
+---
+description: Dobby + LocusGraph — memory-first, scoped retrieval
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Dobby + LocusGraph
+
+**Primary setup:** `dobby-locusgraph` / LocusGraph graph. **Repo files** are helpers for structure and clones.
+
+1. **Orient** — list contexts or tight `retrieve_memories` (depends on MCP tools available).
+2. **Retrieve** — specific query, `context_types` / `context_ids`, small `limit`.
+3. **Act** — then **`store_event`** with correct `context_id` (`type:name`).
+
+Sub-agent contracts: `agents/*.md`. Builder role + playbook: `agent:builder`, `skill:agent_setup_playbook`.
+
+Never commit secrets.

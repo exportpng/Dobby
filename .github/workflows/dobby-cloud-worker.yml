@@ -1,0 +1,22 @@
+name: Dobby cloud worker
+
+on:
+  workflow_dispatch:
+
+jobs:
+  retrieve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r cloud/requirements.txt
+      - name: Run worker
+        env:
+          LOCUSGRAPH_AGENT_SECRET: ${{ secrets.LOCUSGRAPH_AGENT_SECRET }}
+          LOCUSGRAPH_SERVER_URL: ${{ secrets.LOCUSGRAPH_SERVER_URL }}
+          DOBBY_GRAPH_ID: ${{ vars.DOBBY_GRAPH_ID }}
+          DOBBY_RETRIEVE_QUERY: ${{ vars.DOBBY_RETRIEVE_QUERY }}
+          DOBBY_RETRIEVE_LIMIT: ${{ vars.DOBBY_RETRIEVE_LIMIT }}
+        run: python cloud/worker.py
