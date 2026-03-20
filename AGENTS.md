@@ -36,3 +36,4 @@ This is a lightweight configuration/documentation repo for **Dobby**, a personal
 - **No tests, build step, or frontend.** This repo is mostly Markdown documentation with one Python script.
 - **Lint:** Use `ruff check cloud/` and `ruff format --check cloud/` from the venv. `ruff` is installed as a dev dependency in the venv.
 - **Environment variables:** See `cloud/.env.example` for the full list. The only required variable is `LOCUSGRAPH_AGENT_SECRET`; the rest have sensible defaults in `worker.py`.
+- **API architecture:** The auth server (`api.locusgraph.com`) handles OAuth and region discovery. Graph API endpoints (`/v1/memories`, `/v1/events`, `/v1/contexts/{graph_id}`) live on the region server (`us-east-1.locusgraph.com`). Agent secrets authenticate as Bearer tokens against the region server. If you get "Invalid token", verify the secret was created at [dashboard.locusgraph.com](https://dashboard.locusgraph.com) under **Agents > Reveal Secret**.
