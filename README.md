@@ -1,34 +1,49 @@
 # Dobby
 
-Dobby is my **personal** helper. This **public** repo can hold lightweight conventions; **durable setup and wisdom** live in **LocusGraph** (`dobby-locusgraph` MCP).
+## Not every event is worth keeping. Dobby decides which ones are.
 
-## Source of truth
+Here is what happens without a filter.
 
-- **Memory / implicit rules:** LocusGraph (`https://api.locusgraph.com/mcp` — your `dobby-locusgraph` config).
-- **This repo:** optional briefs and templates so clones stay usable without re-fetching memory.
+An agent runs long enough and its memory layer fills with noise — repeated observations, contradictory corrections, half-confirmed guesses sitting alongside hard facts with no way to tell them apart. Similarity search pulls it all back equally. The agent treats stale intuition the same as battle-tested knowledge.
 
-## Docs
+The problem was never just storage. It was judgment.
 
-| Doc | Purpose |
-|-----|---------|
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | MCP vs memory, sub-agents at a glance |
-| [`docs/CONTEXT_SCHEMES.md`](docs/CONTEXT_SCHEMES.md) | `type:name` prefixes for Dobby |
-| [`AGENTS.md`](AGENTS.md) | Agent rules (align with what you store in LocusGraph) |
+Dobby is the admission and graduation engine inside LocusGraph. It's the component that applies the discipline — deciding what goes in, what gets promoted, and what gets retired as evidence changes.
 
-**Full LocusGraph docs export:** [llms-full.txt](https://docs-theta-gold-34.vercel.app/llms-full.txt)
+---
 
-## LocusGraph
+## Two Processes, One Purpose
 
-- **MCP:** `https://api.locusgraph.com/mcp` — OAuth; graph at login ([MCP overview](https://docs-theta-gold-34.vercel.app/mcp/overview))
-- **Intro:** [Introduction](https://docs-theta-gold-34.vercel.app/getting-started/introduction)
+**Admission** is intake. When a raw agent event arrives, Dobby evaluates it against what the agent already knows:
 
-## Repo layout (optional)
+- Is this new, or does it reinforce something already established?
+- Does it contradict existing knowledge — and if so, which side holds more evidence?
+- What type of knowledge is this? A constraint. A preference. A confirmed fact about the environment.
 
-- `agents/` — sub-agent briefs
-- `skills/` — skill templates / retrieval hints
-- `tools/` — integration specs (no secrets)
-- `cloud/` — optional headless SDK worker
+Events that pass admission don't graduate immediately. They enter as candidates.
 
-## Cursor
+**Graduation** is how candidates earn their place. A piece of knowledge graduates when it has been confirmed by enough signal — corroborating events, successful applications, explicit reinforcement. Until then, it stays provisional. The agent can act on it, but it knows how much weight to give it.
 
-Project rules: [`.cursor/rules/dobby-locusgraph.mdc`](.cursor/rules/dobby-locusgraph.mdc)
+Graduation is what gives LocusGraph's knowledge base its confidence scores. An agent doesn't just know something — it knows *how certain to be*, and that certainty is grounded in evidence, not recency.
+
+---
+
+## The Difference This Makes
+
+A log file keeps everything. A knowledge base keeps what matters, in a form that can be used.
+
+Dobby is what separates the two. It sits between the raw event stream and the LocusGraph knowledge layer — acting as filter and forge. What comes through is lean, typed, and accurate rather than bloated and noisy.
+
+The longer an agent runs, the more signal Dobby has to work with. Confidence scores tighten. Contradictions resolve. What the agent knows gets more reliable, not more cluttered.
+
+---
+
+## Where Dobby Fits
+
+Dobby is one component in the LocusGraph ecosystem. It doesn't store knowledge — it shapes it before storage. The knowledge layer holds what Dobby has already processed and cleared.
+
+If you're building on top of LocusGraph, Dobby is what you rely on to keep the knowledge base trustworthy over time.
+
+---
+
+Part of [LocusGraph](https://locusgraph.com) — the knowledge layer for long-running agents. If you're thinking seriously about what agents should retain between sessions and how that knowledge should be structured, the conversation is at locusgraph.com.
