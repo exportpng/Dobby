@@ -1,49 +1,58 @@
 # Dobby
 
-## Not every event is worth keeping. Dobby decides which ones are.
+**The automation agent for teams that need their AI workflows to learn as they run.**
 
-Here is what happens without a filter.
-
-An agent runs long enough and its memory layer fills with noise — repeated observations, contradictory corrections, half-confirmed guesses sitting alongside hard facts with no way to tell them apart. Similarity search pulls it all back equally. The agent treats stale intuition the same as battle-tested knowledge.
-
-The problem was never just storage. It was judgment.
-
-Dobby is the admission and graduation engine inside LocusGraph. It's the component that applies the discipline — deciding what goes in, what gets promoted, and what gets retired as evidence changes.
+Dobby is the workflow execution layer in the LocusGraph ecosystem. It is what you use when you need agents executing tasks autonomously — writing code, running pipelines, processing work queues — and you need those agents to get smarter the longer they operate, not reset every time.
 
 ---
 
-## Two Processes, One Purpose
+## The Gap Dobby Fills
 
-**Admission** is intake. When a raw agent event arrives, Dobby evaluates it against what the agent already knows:
+Running an AI agent on a task is easy. Running an AI agent on a *class* of tasks — reliably, over weeks, with minimal correction — is where things break down.
 
-- Is this new, or does it reinforce something already established?
-- Does it contradict existing knowledge — and if so, which side holds more evidence?
-- What type of knowledge is this? A constraint. A preference. A confirmed fact about the environment.
+The problem is not the model. Models are capable. The problem is that workflow agents operate without memory of what they have learned. Every edge case they navigate, every shortcut that backfired, every pattern that saved time — none of it carries forward. The next run starts fresh.
 
-Events that pass admission don't graduate immediately. They enter as candidates.
-
-**Graduation** is how candidates earn their place. A piece of knowledge graduates when it has been confirmed by enough signal — corroborating events, successful applications, explicit reinforcement. Until then, it stays provisional. The agent can act on it, but it knows how much weight to give it.
-
-Graduation is what gives LocusGraph's knowledge base its confidence scores. An agent doesn't just know something — it knows *how certain to be*, and that certainty is grounded in evidence, not recency.
+Dobby is built to fix that specific failure mode.
 
 ---
 
-## The Difference This Makes
+## How It Works
 
-A log file keeps everything. A knowledge base keeps what matters, in a form that can be used.
+Dobby runs your automations and emits structured events to LocusGraph as it works. Every decision, correction, and outcome becomes an input to LocusGraph's admission pipeline. What comes back is knowledge — typed, linked, confidence-scored — that Dobby can query on the next run.
 
-Dobby is what separates the two. It sits between the raw event stream and the LocusGraph knowledge layer — acting as filter and forge. What comes through is lean, typed, and accurate rather than bloated and noisy.
+The loop looks like this:
 
-The longer an agent runs, the more signal Dobby has to work with. Confidence scores tighten. Contradictions resolve. What the agent knows gets more reliable, not more cluttered.
+1. Dobby executes a workflow task
+2. Significant events — errors resolved, decisions made, patterns confirmed — get admitted to LocusGraph
+3. LocusGraph processes those events into structured knowledge
+4. On the next run, Dobby queries that knowledge before acting
 
----
-
-## Where Dobby Fits
-
-Dobby is one component in the LocusGraph ecosystem. It doesn't store knowledge — it shapes it before storage. The knowledge layer holds what Dobby has already processed and cleared.
-
-If you're building on top of LocusGraph, Dobby is what you rely on to keep the knowledge base trustworthy over time.
+Over time, the workflow does not just run. It improves. It knows which approaches have worked, which have failed, and how confident to be in its own outputs.
 
 ---
 
-Part of [LocusGraph](https://locusgraph.com) — the knowledge layer for long-running agents. If you're thinking seriously about what agents should retain between sessions and how that knowledge should be structured, the conversation is at locusgraph.com.
+## What You Can Run With Dobby
+
+- **Coding workflows.** Agents that write, review, refactor, and debug across sessions, carrying forward what they have learned about your codebase's patterns and constraints.
+- **Support automations.** Agents that handle incoming requests and accumulate structured knowledge about resolution patterns, edge cases, and escalation triggers.
+- **Data and ops pipelines.** Workflows that execute against live data and build inspectable knowledge about what the data looks like, how it changes, and what breaks things.
+
+---
+
+## Model-Agnostic, Owner-Controlled
+
+Dobby connects to LocusGraph's knowledge graph, not to any single LLM. Swap your underlying model and the knowledge your workflows have accumulated stays intact. It belongs to your team.
+
+---
+
+## Part of the LocusGraph Ecosystem
+
+Dobby is built on top of LocusGraph's structured knowledge infrastructure. LocusGraph handles the admission and graduation pipeline — turning raw agent events into typed, temporal knowledge. Dobby handles the execution layer that generates those events and queries the knowledge that results.
+
+They are designed to be used together. Start with Dobby if you are running automations. Start with LocusGraph if you are building a custom agent and need the knowledge layer directly.
+
+---
+
+## Get Started
+
+See the LocusGraph documentation at **locusgraph.com** for full setup, integration patterns, and how Dobby connects to the knowledge graph.
